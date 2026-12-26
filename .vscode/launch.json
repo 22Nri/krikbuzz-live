@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run Krikbuzz", "type": "node", "request": "launch", "program": "${workspaceFolder}/src/server.js", "cwd": "${workspaceFolder}" }
+  ]
+}

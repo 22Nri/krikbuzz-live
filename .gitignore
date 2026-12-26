@@ -1,0 +1,20 @@
+node_modules/
+.env
+data/
+*.log
+# All environment files
+.env.*
+!.env.example
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Build folders
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db

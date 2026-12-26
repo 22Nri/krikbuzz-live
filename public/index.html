@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3d2e">
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <h1>Krikbuzz Live</h1>
+    <span id="conn" role="status">Connecting…</span>
+    <button id="account" type="button">Log in</button>
+  </header>
+
+  <section class="board" aria-label="Scoreboard">
+    <p id="team">Loading match…</p>
+    <p class="score"><span id="runs">–</span> <small id="overs"></small></p>
+    <p id="rate"></p>
+    <p id="announce" class="sr" aria-live="polite"></p>
+  </section>
+
+  <nav role="tablist" aria-label="Match sections">
+    <button role="tab" id="t-feed" aria-controls="p-feed" aria-selected="true">Live</button>
+    <button role="tab" id="t-predict" aria-controls="p-predict" aria-selected="false">Predict</button>
+    <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false">Chat</button>
+    <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false">Ask</button>
+  </nav>
+
+  <main id="main">
+    <div id="error" role="alert" hidden><span></span> <button type="button">Retry</button></div>
+
+    <section role="tabpanel" id="p-feed" aria-labelledby="t-feed">
+      <div id="summary" class="card" hidden></div>
+      <p class="empty" id="feed-empty">Waiting for the first ball…</p>
+      <ol id="feed"></ol>
+    </section>
+
+    <section role="tabpanel" id="p-predict" aria-labelledby="t-predict" hidden>
+      <h2 id="predict-title">Runs in the next over?</h2>
+      <div class="buckets" role="group" aria-labelledby="predict-title">
+        <button type="button" data-bucket="0-5">0-5</button>
+        <button type="button" data-bucket="6-10">6-10</button>
+        <button type="button" data-bucket="11+">11+</button>
+      </div>
+      <p id="predict-msg" role="status">10 points for the right bucket, 3 for the one next to it.</p>
+      <h2>Leaderboard</h2>
+      <p class="empty" id="board-empty">No scores yet. Be the first to predict.</p>
+      <ol id="leaders"></ol>
+    </section>
+
+    <section role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+      <p class="empty" id="chat-empty">No messages yet. Say something.</p>
+      <ul id="messages" aria-live="polite"></ul>
+      <form id="chat-form">
+        <label class="sr" for="chat-text">Message</label>
+        <input id="chat-text" maxlength="280" placeholder="Cheer your team…" required autocomplete="off">
+        <button>Send</button>
+      </form>
+      <p id="chat-msg" role="alert"></p>
+    </section>
+
+    <section role="tabpanel" id="p-ask" aria-labelledby="t-ask" hidden>
+      <form id="ask-form">
+        <label class="sr" for="ask-text">Question about this match</label>
+        <input id="ask-text" maxlength="300" placeholder="Who is the top scorer?" required>
+        <button>Ask</button>
+        <button type="button" id="voice" hidden aria-label="Ask by voice">🎤</button>
+      </form>
+      <p id="answer" role="status" class="card" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="auth" aria-labelledby="auth-title">
+    <form id="auth-form">
+      <h2 id="auth-title">Log in</h2>
+      <label id="name-row" hidden>Name <input id="name" maxlength="40" autocomplete="nickname"></label>
+      <label>Email <input id="email" type="email" required autocomplete="email"></label>
+      <label>Password <input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <p id="auth-msg" role="alert"></p>
+      <button id="auth-submit">Log in</button>
+      <button type="button" id="auth-switch">New here? Sign up</button>
+      <button type="button" id="auth-close">Close</button>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
