@@ -221,6 +221,7 @@ async function handle(req, res) {
 
 async function start() {
   match.ensureDemo();
+  console.log(`[admin-seed] config: ADMIN_EMAIL=${config.adminEmail || 'MISSING'} ADMIN_PASSWORD=${config.adminPassword ? 'SET' : 'MISSING'} DB_FILE=${config.dbFile}`);
   await auth.seedAdmin();
   bus.start();
   const server = http.createServer(handle);
@@ -239,3 +240,4 @@ async function start() {
 
 if (require.main === module) start();
 module.exports = { start };
+

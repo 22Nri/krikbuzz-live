@@ -42,10 +42,15 @@ function userFromToken(token) {
 }
 
 async function seedAdmin() {
-  if (!config.adminEmail || !config.adminPassword) return;
+  if (!config.adminEmail || !config.adminPassword) {
+    console.error('[admin-seed] SKIPPED: ADMIN_EMAIL or ADMIN_PASSWORD is missing');
+    return;
+  }
   q(`INSERT INTO users (email, name, pass, role) VALUES (?, 'Admin', ?, 'admin')
      ON CONFLICT(email) DO UPDATE SET pass = excluded.pass, role = 'admin'`)
     .run(config.adminEmail, await hashPassword(config.adminPassword));
+  const seeded = q('SELECT email, role FROM users WHERE email = ?').get(config.adminEmail);
+  console.log(`[admin-seed] OK: email=${seeded?.email || 'NOT FOUND'} role=${seeded?.role || 'NOT FOUND'}`);
 }
 
 module.exports = { hashPassword, checkPassword, makeToken, userFromToken, seedAdmin };
